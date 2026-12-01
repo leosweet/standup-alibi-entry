@@ -34,6 +34,10 @@ def main() -> int:
     if not (1 <= len(text) <= 180) or not text.strip():
         print(f"entry must be 1-180 non-blank chars, got {len(text)}", file=sys.stderr)
         return 1
+    # Gate requires a single-line entry: reject any newline in the text.
+    if "\n" in text or "\r" in text:
+        print("entry must be a single line, no newlines allowed", file=sys.stderr)
+        return 1
     out_dir = output_dir()
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
